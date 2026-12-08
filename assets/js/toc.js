@@ -1,7 +1,10 @@
-// Highlights the TOC link of the section being read.
+// Highlights the TOC link of the section being read: the last heading whose
+// top has passed the top third of the screen. Recomputed on scroll and
+// resize (once per frame), so the cutoff is checked continuously rather than
+// only when an IntersectionObserver threshold happens to fire.
 export function initToc() {
   const toc = document.querySelector("[data-fw-toc]");
-  if (!toc || !("IntersectionObserver" in window)) return;
+  if (!toc) return;
   const links = new Map();
   toc.querySelectorAll('a[href^="#"]').forEach((a) => links.set(decodeURIComponent(a.hash.slice(1)), a));
   const headings = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
@@ -14,15 +17,27 @@ export function initToc() {
     links.forEach((a, key) => (key === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   };
 
-  const observer = new IntersectionObserver(
-    () => {
-      // The current section is the last heading above the top third of the screen.
-      const line = window.innerHeight / 3;
-      let active = headings[0].id;
-      for (const h of headings) if (h.getBoundingClientRect().top < line) active = h.id;
-      setCurrent(active);
-    },
-    { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] }
-  );
-  headings.forEach((h) => observer.observe(h));
+  const update = () => {
+    const line = window.innerHeight / 3;
+    let active = headings[0].id;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top < line) active = h.id;
+      else break; // headings are in document order
+    }
+    setCurrent(active);
+  };
+
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  update();
 }
