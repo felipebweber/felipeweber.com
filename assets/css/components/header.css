@@ -25,7 +25,13 @@
   font: inherit; font-size: 14px; cursor: pointer; transition: color .15s, background-color .15s;
 }
 .fw-icon-btn:hover, .fw-header__search:hover { color: var(--fw-fg); background: var(--fw-accent-soft); }
-.fw-header__search-label, .fw-header__search .fw-kbd { display: none; }
+/* Small screens: icon only. The label is hidden visually but stays the
+   button's accessible name, so the name always matches the visible text. */
+.fw-header__search .fw-kbd { display: none; }
+.fw-header__search-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
 
 .fw-kbd {
   font-family: var(--fw-font-sans); font-size: 11px; line-height: 1;
@@ -55,7 +61,8 @@
   .fw-header__search {
     border: 1px solid var(--fw-border); padding: 0 8px 0 12px; min-height: 36px; margin-right: 6px;
   }
-  .fw-header__search-label, .fw-header__search .fw-kbd { display: inline; }
+  .fw-header__search .fw-kbd { display: inline; }
+  .fw-header__search-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 }
 
 /* Desktop header keeps the compact switch; touch sizes apply below 1024px. */
