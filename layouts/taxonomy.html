@@ -1,1 +1,19 @@
-{{ define "main" }}<div class="fw-container"><h1 class="fw-page-title">{{ .Title }}</h1>{{ .Content }}</div>{{ end }}
+{{ define "main" }}
+  {{- $terms := .Data.Terms.Alphabetical -}}
+  {{- $max := 1 }}{{ range $terms }}{{ if gt .Count $max }}{{ $max = .Count }}{{ end }}{{ end -}}
+  <div class="fw-container">
+    <h1 class="fw-page-title">{{ or .Title (T "tagsTitle") }}</h1>
+    {{- with .Content }}<div class="fw-page-subtitle">{{ . }}</div>{{ end }}
+    {{- with $terms }}
+    <div class="fw-tagcloud">
+      {{- range . }}
+        {{- /* Three size steps relative to the most used tag. */ -}}
+        {{- $step := cond (ge (mul .Count 3) (mul $max 2)) 3 (cond (ge (mul .Count 3) $max) 2 1) }}
+        <a class="fw-tag fw-tag--s{{ $step }}" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<span class="fw-tag__count">{{ .Count }}</span></a>
+      {{- end }}
+    </div>
+    {{- else }}
+    <p class="fw-empty-text">{{ T "noPosts" }}</p>
+    {{- end }}
+  </div>
+{{ end }}

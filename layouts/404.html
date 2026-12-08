@@ -1,1 +1,11 @@
-{{ define "main" }}<div class="fw-container"><h1 class="fw-page-title">{{ .Title }}</h1>{{ .Content }}</div>{{ end }}
+{{ define "main" }}
+  <div class="fw-container fw-notfound">
+    <p class="fw-notfound__code" aria-hidden="true">404</p>
+    <h1 class="fw-page-title">{{ T "notFoundTitle" }}</h1>
+    <p class="fw-page-subtitle">{{ T "notFoundText" }}</p>
+    <p class="fw-notfound__links">
+      <a href="{{ site.Home.RelPermalink }}">{{ T "notFoundHome" }}</a>
+      {{- with site.GetPage "/archives" }}<a href="{{ .RelPermalink }}">{{ T "olderPostsLink" }}</a>{{ end }}
+    </p>
+  </div>
+{{ end }}

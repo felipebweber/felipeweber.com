@@ -1,1 +1,10 @@
-{{ define "main" }}<div class="fw-container"><h1 class="fw-page-title">{{ .Title }}</h1>{{ .Content }}</div>{{ end }}
+{{ define "main" }}
+  <div class="fw-container">
+    <h1 class="fw-page-title">#{{ .LinkTitle }}</h1>
+    <p class="fw-page-subtitle">{{ i18n "postCount" (dict "Count" (len .Pages)) }}</p>
+    {{- with .Content }}<div class="fw-page-subtitle">{{ . }}</div>{{ end }}
+    <div class="fw-grid">
+      {{- range .Pages.ByDate.Reverse }}{{ partial "post-card.html" (dict "page" . "variant" "default") }}{{ end }}
+    </div>
+  </div>
+{{ end }}

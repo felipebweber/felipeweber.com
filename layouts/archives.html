@@ -1,1 +1,25 @@
-{{ define "main" }}<div class="fw-container"><h1 class="fw-page-title">{{ .Title }}</h1>{{ .Content }}</div>{{ end }}
+{{ define "main" }}
+  {{- $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+  {{- $fmt := site.Params.dateFormatShort | default "Jan 02" -}}
+  <div class="fw-container fw-archive-page">
+    <h1 class="fw-page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="fw-page-subtitle">{{ . }}</div>{{ end }}
+
+    {{- range $posts.GroupByDate "2006" }}
+    <section class="fw-year" aria-labelledby="y-{{ .Key }}">
+      <h2 class="fw-year__title" id="y-{{ .Key }}">{{ .Key }}</h2>
+      <ol class="fw-archive">
+        {{- range .Pages }}
+        <li class="fw-archive__row">
+          <time class="fw-archive__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $fmt .Date }}</time>
+          <a class="fw-archive__link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{- with .Params.tags }}<span class="fw-archive__tag">#{{ index . 0 }}</span>{{ end }}
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+    {{- else }}
+    <p class="fw-empty-text">{{ T "noPosts" }}</p>
+    {{- end }}
+  </div>
+{{ end }}
