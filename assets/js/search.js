@@ -29,7 +29,7 @@ function escapeHtml(s) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-function snippet(doc, query) {
+export function snippet(doc, query) {
   const text = doc.content || doc.description || "";
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const lower = text.toLowerCase();
@@ -39,12 +39,27 @@ function snippet(doc, query) {
     if (at >= 0) break;
   }
   const start = Math.max(0, at - 40);
-  let out = escapeHtml((start > 0 ? "…" : "") + text.slice(start, start + 120) + (text.length > start + 120 ? "…" : ""));
+  const end = Math.min(text.length, start + 120);
+  const slice = text.slice(start, end);
+  const lowerSlice = slice.toLowerCase();
+
+  // Mark every term occurrence on the raw text, then escape piece by piece,
+  // so highlighting never touches markup or entities.
+  const hit = new Array(slice.length).fill(false);
   for (const t of terms) {
-    const re = new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
-    out = out.replace(re, "<mark>$1</mark>");
+    for (let i = lowerSlice.indexOf(t); i >= 0; i = lowerSlice.indexOf(t, i + 1)) {
+      for (let j = i; j < i + t.length; j++) hit[j] = true;
+    }
   }
-  return out;
+  let out = start > 0 ? "…" : "";
+  for (let i = 0; i < slice.length; ) {
+    let j = i;
+    while (j < slice.length && hit[j] === hit[i]) j++;
+    const piece = escapeHtml(slice.slice(i, j));
+    out += hit[i] ? `<mark>${piece}</mark>` : piece;
+    i = j;
+  }
+  return out + (end < text.length ? "…" : "");
 }
 
 function search(state, query) {

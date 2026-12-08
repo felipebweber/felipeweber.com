@@ -1,5 +1,5 @@
 {{- /* TOC: sticky rail ≥1024px, collapsible block below. Needs ≥2 headings. */ -}}
-{{- if ge (len .Fragments.Identifiers) 2 }}
+{{- if ge (partial "toc-count.html" .) 2 }}
   {{- $toc := .TableOfContents }}
   <details class="fw-toc-inline">
     <summary>{{ T "onThisPage" }}</summary>

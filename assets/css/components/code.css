@@ -6,14 +6,14 @@
 }
 .fw-code__bar {
   display: flex; align-items: center; gap: 6px;
-  padding: 0 6px 0 12px; min-height: 36px;
+  padding: 0 2px 0 12px; min-height: 44px;
   border-bottom: 1px solid var(--fw-border);
   font-family: var(--fw-font-sans); font-size: 12px; color: var(--fw-muted);
 }
 .fw-code__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--fw-border-strong); flex: none; }
 .fw-code__label { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fw-code__copy {
-  margin-left: auto; min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px;
+  margin-left: auto; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
   background: transparent; color: var(--fw-muted); font: inherit; cursor: pointer;
 }
 .fw-code__copy:hover { color: var(--fw-fg); background: var(--fw-accent-soft); }

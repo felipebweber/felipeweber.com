@@ -30,7 +30,7 @@ export function initCodeCopy() {
     if (!btn) return;
     const code = btn.closest(".fw-code")?.querySelector("pre code");
     if (!code) return;
-    if (!(await copyText(code.innerText.replace(/\n$/, "")))) return;
+    if (!(await copyText(code.textContent.replace(/\n$/, "")))) return;
     const original = btn.dataset.label || btn.textContent;
     btn.dataset.label = original;
     btn.textContent = btn.dataset.copied;
