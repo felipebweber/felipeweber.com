@@ -1,0 +1,14 @@
+{{- /*
+  PT | EN switch. Links to this page's translation when it exists, otherwise
+  to the other language's home page (never to a page that 404s).
+*/ -}}
+{{- $page := . -}}
+<div class="fw-lang" role="group" aria-label="{{ T "changeLanguage" }}">
+  {{- range hugo.Sites }}
+    {{- $lang := .Language.Lang }}
+    {{- $target := .Home }}
+    {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+    {{- $current := eq $lang site.Language.Lang }}
+    <a class="fw-lang__link" href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}"{{ if $current }} aria-current="true"{{ end }}>{{ .Language.Label }}</a>
+  {{- end }}
+</div>

@@ -1,1 +1,36 @@
-<header class="fw-header"></header>
+<header class="fw-header">
+  <div class="fw-header__inner fw-container">
+    <a class="fw-header__brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.author.name }}</a>
+    <nav class="fw-header__nav fw-nav" aria-label="{{ T "menu" }}">
+      {{ partial "nav-links.html" . }}
+    </nav>
+    <div class="fw-header__actions">
+      <button class="fw-header__search" type="button" data-fw-search-open aria-label="{{ T "search" }}">
+        {{ partial "icon.html" "search" }}
+        <span class="fw-header__search-label">{{ T "search" }}</span>
+        <kbd class="fw-kbd" data-fw-kbd>Ctrl K</kbd>
+      </button>
+      <div class="fw-header__desktop-only">
+        {{ partial "lang-switch.html" . }}
+        {{ partial "theme-toggle.html" . }}
+      </div>
+      <button class="fw-icon-btn fw-header__menu" type="button" data-fw-menu-open aria-label="{{ T "menu" }}" aria-haspopup="dialog">
+        {{ partial "icon.html" "menu" }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="fw-menu" data-fw-menu aria-label="{{ T "menu" }}">
+  <div class="fw-menu__top">
+    <span class="fw-header__brand">{{ site.Params.author.name }}</span>
+    <button class="fw-icon-btn" type="button" data-fw-menu-close aria-label="{{ T "closeMenu" }}">{{ partial "icon.html" "close" }}</button>
+  </div>
+  <nav class="fw-menu__nav fw-nav" aria-label="{{ T "menu" }}">
+    {{ partial "nav-links.html" . }}
+  </nav>
+  <div class="fw-menu__row">
+    {{ partial "lang-switch.html" . }}
+    {{ partial "theme-toggle.html" . }}
+  </div>
+</dialog>

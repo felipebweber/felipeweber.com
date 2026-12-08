@@ -1,0 +1,13 @@
+.fw-footer { border-top: 1px solid var(--fw-border); padding: 40px 0 calc(28px + env(safe-area-inset-bottom)); font-size: 14px; }
+.fw-footer__inner { display: grid; gap: 28px; }
+.fw-footer__tagline { color: var(--fw-muted); margin: 8px 0 0; max-width: 36ch; }
+.fw-footer__heading { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fw-muted); margin: 0 0 10px; }
+.fw-footer__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.fw-footer__list a { display: inline-block; padding: 6px 0; text-decoration: none; }
+.fw-footer__list a:hover { color: var(--fw-accent); }
+.fw-footer__legal { color: var(--fw-muted); margin-top: 28px; font-size: 13px; }
+
+@media (min-width: 640px) {
+  .fw-footer__inner { grid-template-columns: 2fr 1fr 1fr; }
+  .fw-footer__list { flex-direction: column; gap: 0; }
+}

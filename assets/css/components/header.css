@@ -1,0 +1,59 @@
+.fw-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--fw-header-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--fw-border);
+}
+.fw-header__inner { display: flex; align-items: center; gap: 24px; height: var(--fw-header-h); }
+.fw-header__brand { font-weight: 650; font-size: 16px; letter-spacing: -0.015em; text-decoration: none; white-space: nowrap; }
+.fw-header__nav { display: none; gap: 4px; }
+.fw-header__actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.fw-header__desktop-only { display: none; align-items: center; gap: 6px; }
+
+.fw-nav__link {
+  padding: 8px 12px; border-radius: 8px; font-size: 14px; text-decoration: none;
+  color: var(--fw-muted); transition: color .15s, background-color .15s;
+}
+.fw-nav__link:hover, .fw-nav__link[aria-current] { color: var(--fw-fg); }
+.fw-nav__link[aria-current] { background: var(--fw-accent-soft); }
+
+.fw-icon-btn, .fw-header__search {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 44px; min-height: 44px; padding: 0 10px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--fw-muted);
+  font: inherit; font-size: 14px; cursor: pointer; transition: color .15s, background-color .15s;
+}
+.fw-icon-btn:hover, .fw-header__search:hover { color: var(--fw-fg); background: var(--fw-accent-soft); }
+.fw-header__search-label, .fw-header__search .fw-kbd { display: none; }
+
+.fw-kbd {
+  font-family: var(--fw-font-sans); font-size: 11px; line-height: 1;
+  padding: 4px 6px; border-radius: 6px; border: 1px solid var(--fw-border); color: var(--fw-muted);
+}
+
+/* Theme toggle shows the icon for the current preference. */
+.fw-theme-toggle .fw-icon { display: none; }
+[data-theme-pref="system"] .fw-theme-toggle .fw-icon--system,
+[data-theme-pref="light"] .fw-theme-toggle .fw-icon--light,
+[data-theme-pref="dark"] .fw-theme-toggle .fw-icon--dark,
+:root:not([data-theme-pref]) .fw-theme-toggle .fw-icon--system { display: block; }
+
+/* PT | EN segmented switch */
+.fw-lang { display: inline-flex; padding: 3px; border-radius: 10px; border: 1px solid var(--fw-border); }
+.fw-lang__link {
+  min-width: 38px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 7px; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+  text-decoration: none; color: var(--fw-muted);
+}
+.fw-lang__link[aria-current] { background: var(--fw-accent-soft); color: var(--fw-fg); }
+
+@media (min-width: 1024px) {
+  .fw-header__nav { display: flex; }
+  .fw-header__desktop-only { display: flex; }
+  .fw-header__menu { display: none; }
+  .fw-header__search {
+    border: 1px solid var(--fw-border); padding: 0 8px 0 12px; min-height: 36px; margin-right: 6px;
+  }
+  .fw-header__search-label, .fw-header__search .fw-kbd { display: inline; }
+}
