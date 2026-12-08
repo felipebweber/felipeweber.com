@@ -9,3 +9,5 @@
 @import "./pages/home.css";
 @import "./components/prose.css";
 @import "./pages/article.css";
+@import "./components/code.css";
+@import "./syntax.css";

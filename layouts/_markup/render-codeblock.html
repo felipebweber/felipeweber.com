@@ -1,0 +1,14 @@
+{{- /*
+  Code blocks framed like an Xcode window. The label is the fence's title
+  attribute (```swift {title="Package.swift"}) or else the language.
+*/ -}}
+{{- $label := .Attributes.title | default .Type -}}
+{{- $result := transform.HighlightCodeBlock . -}}
+<figure class="fw-code">
+  <div class="fw-code__bar">
+    <span class="fw-code__dot" aria-hidden="true"></span><span class="fw-code__dot" aria-hidden="true"></span><span class="fw-code__dot" aria-hidden="true"></span>
+    <span class="fw-code__label">{{ $label }}</span>
+    <button class="fw-code__copy" type="button" data-fw-copy data-copied="{{ T "copied" }}">{{ T "copyCode" }}</button>
+  </div>
+  {{ $result.Wrapped }}
+</figure>
