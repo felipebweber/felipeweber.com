@@ -1,0 +1,14 @@
+.fw-container {
+  width: 100%;
+  max-width: calc(var(--fw-container) + 2 * var(--fw-gutter));
+  margin-inline: auto;
+  padding-inline: var(--fw-gutter);
+}
+
+.fw-main { min-height: calc(100vh - var(--fw-header-h) - 160px); padding-bottom: 64px; }
+
+.fw-page-title {
+  font-size: clamp(30px, 5vw, 44px); font-weight: 700; letter-spacing: -0.035em;
+  margin: 40px 0 12px;
+}
+.fw-page-subtitle { color: var(--fw-muted); margin: 0 0 32px; }

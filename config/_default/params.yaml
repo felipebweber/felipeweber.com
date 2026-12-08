@@ -10,65 +10,10 @@ social:
   linkedin: "https://www.linkedin.com/in/felipebweber/"
   x: "https://x.com/felipebweber"
 
-# Featured repositories rendered in the left sidebar under "Projetos".
+# Featured repositories listed in the footer under "Projetos".
 projects:
   - name: "felipeweber.com"
     url: "https://github.com/felipebweber/felipeweber.com"
-
-# ---------------------------------------------------------------------------
-# Chrome
-# ---------------------------------------------------------------------------
-navbar:
-  displayTitle: true
-  displayLogo: false
-  width: normal
-
-theme:
-  default: system
-  displayToggle: true
-
-footer:
-  enable: true
-  displayCopyright: false
-  displayPoweredBy: false
-  width: normal
-
-search:
-  enable: true
-  type: flexsearch
-  flexsearch:
-    index: content
-    tokenize: forward
-    # Vendored locally so builds never depend on a CDN being reachable, and so
-    # visitors make zero third-party requests.
-    js: js/vendor/flexsearch.bundle.min.js
-
-toc:
-  enable: true
-  displayTags: true
-
-editURL:
-  enable: false
-
-blog:
-  list:
-    displayTags: true
-  article:
-    displayPagination: false
-
-archives:
-  section: blog
-
-# Number of posts shown in the collapsible "Destaques" box on the home page.
-featured:
-  limit: 5
-
-highlight:
-  copy:
-    enable: true
-    display: hover
-
-enableImageLazyLoading: true
 
 # Cookieless analytics. Paste the token from the Cloudflare dashboard
 # (Web Analytics → your site → JS snippet) to switch it on.

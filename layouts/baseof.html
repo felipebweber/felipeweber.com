@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" dir="ltr">
+<head>
+  {{- partial "head/theme-init.html" . }}
+  {{- partial "head/meta.html" . }}
+  {{- partial "head/assets.html" . }}
+  {{- block "head-extra" . }}{{ end }}
+</head>
+<body class="fw-body fw-page--{{ .Kind }}">
+  <a class="fw-skip" href="#content">{{ T "skipToContent" }}</a>
+  {{ partial "header.html" . }}
+  <main id="content" class="fw-main">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

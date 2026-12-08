@@ -1,0 +1,4 @@
+{{- $css := resources.Get "css/main.css" | css.Build | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+{{- $js := resources.Get "js/main.js" | js.Build (dict "minify" true "format" "esm" "target" "es2020") | fingerprint -}}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

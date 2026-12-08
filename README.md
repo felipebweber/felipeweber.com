@@ -1,15 +1,14 @@
 # felipeweber.com
 
-Personal site and technical blog. Hugo + [Hextra](https://github.com/imfing/hextra),
+Personal site and technical blog. Hugo with a hand-built theme (no theme module),
 bilingual (PT default at `/`, EN at `/en/`), deployed to Cloudflare Pages.
 
 ## Requirements
 
-- Hugo **extended** ≥ 0.146 (developed against 0.165)
-- Go ≥ 1.21 — Hextra is consumed as a Hugo Module, so Go must be on `PATH`
+- Hugo **extended** ≥ 0.158 (developed against 0.168)
 
 ```bash
-brew install hugo go
+brew install hugo
 ```
 
 ## Running locally
@@ -48,28 +47,25 @@ Remove `draft: true` when the post is ready.
 ## Structure
 
 ```
-config/_default/     site, language, menu and params configuration
+config/_default/     site, language, menu, params and content mounts
+config/fixtures/     test-only environment that adds tests/fixtures/ posts
 content/pt|en/       content, one tree per language
-layouts/             overrides on top of the Hextra module
-  home.html            home page: featured box + list/grid views
-  archives.html        chronological archive
-  blog/single.html     article template
-  taxonomy.html        /tags/ index
-  term.html            /tags/{tag}/
-  _partials/aor/       small helpers (month grouping, tag chips, month TOC)
-  _partials/sidebar.html   left rail (nav, presence, projects, tag cloud)
-assets/css/custom.css  the whole design system, loaded last by Hextra
-assets/js/core/aor.js  view switch, featured toggle, month scrollspy
-assets/js/head/        pre-paint scripts (no FOUC)
-static/fonts/          self-hosted Source Sans 3 / Source Serif 4
+layouts/             the whole theme (baseof, pages, partials, render hooks)
+assets/css/          design tokens + components, bundled by css.Build
+assets/js/           small vanilla modules, bundled by js.Build
+tests/               build checks (run.sh), fixture posts, URL baseline
 ```
 
-Hextra itself is never edited: it is a versioned module in `go.mod`, and
-project files override it file by file.
+## Checking the site
 
 ```bash
-hugo mod get -u github.com/imfing/hextra   # upgrade the theme
+tests/run.sh
 ```
+
+Builds the real site and a fixtures site (sample posts from `tests/fixtures/`,
+never published), then asserts on the generated HTML. Warnings fail the build.
+`tests/baseline-urls.txt` lists every URL the site published before the
+redesign; the check fails if one disappears.
 
 ## Deploying to Cloudflare Pages
 
@@ -81,12 +77,10 @@ Create a Pages project pointed at this repository, then set:
 | Build output directory | `public` |
 | Production branch | `main` |
 
-And these environment variables (**both** are required — the second one is what
-makes the Hugo Module resolve):
+And this environment variable (0.158 or newer):
 
 ```
 HUGO_VERSION = 0.165.0
-GO_VERSION   = 1.27.1
 ```
 
 Using `$CF_PAGES_URL` keeps branch previews self-consistent; in production the

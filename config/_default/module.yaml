@@ -1,8 +1,6 @@
-imports:
-  - path: github.com/imfing/hextra
 hugoVersion:
   extended: true
-  min: "0.153.0"
+  min: "0.158.0"
 
 # Content lives in one tree per language. Declaring any mount replaces the
 # default for that component, so every component is listed explicitly.
