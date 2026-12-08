@@ -1,0 +1,20 @@
+{{- /* Post card. dict "page" P "variant" "featured"|"default" */ -}}
+{{- $p := .page -}}
+{{- $featured := eq .variant "featured" -}}
+{{- $fmt := site.Params.dateFormatCard | default "2006-01-02" -}}
+<article class="fw-card{{ if $featured }} fw-card--featured{{ end }}">
+  {{- if $featured }}<span class="fw-card__kicker">{{ T "featured" }}</span>
+  {{- else }}{{ with $p.Params.tags }}<span class="fw-card__kicker">{{ index . 0 }}</span>{{ end }}{{ end }}
+  {{- $link := printf `<a class="fw-card__link" href="%s">%s</a>` $p.RelPermalink ($p.Title | htmlEscape) | safeHTML }}
+  {{- if $featured }}
+  <h2 class="fw-card__title">{{ $link }}</h2>
+  {{- else }}
+  <h3 class="fw-card__title">{{ $link }}</h3>
+  {{- end }}
+  {{- with $p.Description }}<p class="fw-card__desc">{{ . }}</p>{{ end }}
+  <p class="fw-card__meta">
+    <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ time.Format $fmt $p.Date }}</time>
+    <span aria-hidden="true">·</span>
+    <span>{{ T "readingTime" (dict "Count" (math.Max 1 $p.ReadingTime)) }}</span>
+  </p>
+</article>

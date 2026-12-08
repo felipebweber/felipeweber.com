@@ -1,0 +1,20 @@
+.fw-hero { padding: 44px 0 28px; }
+.fw-hero__title {
+  margin: 0 0 12px; max-width: 16ch;
+  font-size: clamp(34px, 7vw, 64px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.03;
+  background: linear-gradient(180deg, var(--fw-hero-from) 35%, var(--fw-hero-to));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.fw-hero__subtitle { margin: 0; max-width: 46ch; color: var(--fw-muted); font-size: clamp(16px, 2vw, 20px); line-height: 1.45; }
+
+.fw-home__more {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px;
+  color: var(--fw-accent); font-weight: 600; text-decoration: none;
+}
+.fw-home__more:hover { text-decoration: underline; }
+
+.fw-empty .fw-card__desc { display: block; }
+.fw-empty__links { display: flex; gap: 20px; margin: 10px 0 0; }
+.fw-empty__links a { color: var(--fw-accent); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (min-width: 1024px) { .fw-hero { padding: 80px 0 44px; } }

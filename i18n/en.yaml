@@ -33,3 +33,14 @@ themeLight: "Light"
 themeDark: "Dark"
 projects: "Projects"
 elsewhere: "Elsewhere"
+
+# Home
+featured: "Featured"
+heroTitle: "Building iOS apps that don't break."
+heroSubtitle: "Swift, architecture and on-device AI, from someone who does it every day."
+seeArchive: "See the full archive →"
+emptyTitle: "The first post is on its way."
+emptyText: "Meanwhile, meet the author or subscribe via RSS."
+readingTime:
+  one: "{{ .Count }} min"
+  other: "{{ .Count }} min"

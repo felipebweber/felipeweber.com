@@ -1,1 +1,34 @@
-{{ define "main" }}<div class="fw-container"><h1 class="fw-page-title">{{ .Title }}</h1>{{ .Content }}</div>{{ end }}
+{{ define "main" }}
+  {{- $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+  {{- $feat := index (where $posts "Params.featured" true) 0 | default (index $posts 0) -}}
+  {{- $grid := slice -}}
+  {{- with $feat }}{{ $grid = first 9 (complement (slice $feat) $posts) }}{{ end -}}
+
+  <div class="fw-container fw-home">
+    <section class="fw-hero">
+      <h1 class="fw-hero__title">{{ T "heroTitle" }}</h1>
+      <p class="fw-hero__subtitle">{{ T "heroSubtitle" }}</p>
+    </section>
+
+    {{- with $feat }}
+      {{ partial "post-card.html" (dict "page" . "variant" "featured") }}
+      {{- with $grid }}
+      <div class="fw-grid">
+        {{- range . }}{{ partial "post-card.html" (dict "page" . "variant" "default") }}{{ end }}
+      </div>
+      {{- end }}
+      {{- with site.GetPage "/archives" }}
+      <a class="fw-home__more" href="{{ .RelPermalink }}">{{ T "seeArchive" }}</a>
+      {{- end }}
+    {{- else }}
+      <article class="fw-card fw-empty">
+        <h2 class="fw-card__title">{{ T "emptyTitle" }}</h2>
+        <p class="fw-card__desc">{{ T "emptyText" }}</p>
+        <p class="fw-empty__links">
+          {{- with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+          {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS →</a>{{ end }}
+        </p>
+      </article>
+    {{- end }}
+  </div>
+{{ end }}
