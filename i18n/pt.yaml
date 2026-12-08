@@ -50,3 +50,4 @@ cancel: "Cancelar"
 
 # Digest iOS + AI
 digestWeekOf: "Semana de {{ .Week }}"
+digestAll: "Todas as edições →"

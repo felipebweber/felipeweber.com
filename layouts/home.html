@@ -12,6 +12,7 @@
 
     {{- with $feat }}
       {{ partial "post-card.html" (dict "page" . "variant" "featured") }}
+      {{ partial "digest-card.html" (dict "page" $ "lead" false) }}
       {{- with $grid }}
       <div class="fw-grid">
         {{- range . }}{{ partial "post-card.html" (dict "page" . "variant" "default") }}{{ end }}
@@ -21,6 +22,7 @@
       <a class="fw-home__more" href="{{ .RelPermalink }}">{{ T "seeArchive" }}</a>
       {{- end }}
     {{- else }}
+      {{ partial "digest-card.html" (dict "page" $ "lead" true) }}
       <article class="fw-card fw-empty">
         <h2 class="fw-card__title">{{ T "emptyTitle" }}</h2>
         <p class="fw-card__desc">{{ T "emptyText" }}</p>

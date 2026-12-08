@@ -1,0 +1,27 @@
+{{- /*
+  Latest Digest iOS + AI edition, for the home page. Editions are Portuguese
+  only, so the card is marked lang="pt-BR" on every site. dict "lead" true
+  gives it the glow when it is the first thing after the hero.
+*/ -}}
+{{- $lead := .lead -}}
+{{- with index (partial "digest-pages.html" .page) 0 }}
+  {{- $fmt := site.Params.dateFormatCard | default "2006-01-02" -}}
+  {{- $section := site.GetPage "/digest" -}}
+  <section class="fw-digest-card" aria-label="{{ with $section }}{{ .Title }}{{ end }}">
+    <article class="fw-card fw-card--digest{{ if $lead }} fw-card--lead{{ end }}" lang="pt-BR">
+      <span class="fw-card__kicker">
+        {{- with $section }}{{ .Title }}{{ end }}{{ with .Params.week }} · {{ i18n "digestWeekOf" (dict "Week" .) }}{{ end -}}
+      </span>
+      <h2 class="fw-card__title">{{ printf `<a class="fw-card__link" href="%s">%s</a>` .RelPermalink (.Title | htmlEscape) | safeHTML }}</h2>
+      {{- with .Description }}<p class="fw-card__desc">{{ . }}</p>{{ end }}
+      <p class="fw-card__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $fmt .Date }}</time>
+        <span aria-hidden="true">·</span>
+        <span>{{ T "readingTime" (dict "Count" (math.Max 1 .ReadingTime)) }}</span>
+      </p>
+      {{- with $section }}
+      <a class="fw-digest-card__all" href="{{ .RelPermalink }}" lang="{{ site.Language.Locale }}">{{ T "digestAll" }}</a>
+      {{- end }}
+    </article>
+  </section>
+{{- end }}
