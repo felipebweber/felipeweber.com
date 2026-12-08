@@ -1,0 +1,42 @@
+/* Long-form text: articles and plain pages. */
+.fw-prose { font-size: 16px; line-height: 1.7; max-width: var(--fw-measure); overflow-wrap: break-word; }
+.fw-prose > * + * { margin-top: 1.1em; }
+.fw-prose p, .fw-prose ul, .fw-prose ol { margin-bottom: 0; }
+.fw-prose h2, .fw-prose h3 { position: relative; font-weight: 700; letter-spacing: -0.025em; margin: 2em 0 0; scroll-margin-top: calc(var(--fw-header-h) + 16px); }
+.fw-prose h2 { font-size: clamp(22px, 3vw, 28px); }
+.fw-prose h3 { font-size: clamp(18px, 2.4vw, 21px); }
+.fw-prose h2 + *, .fw-prose h3 + * { margin-top: .6em; }
+.fw-anchor { margin-left: .35em; color: var(--fw-muted); text-decoration: none; opacity: 0; transition: opacity .15s; font-weight: 400; }
+.fw-prose :is(h2, h3):hover .fw-anchor, .fw-anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .fw-anchor { display: none; } }
+
+.fw-prose a { color: var(--fw-accent); text-decoration-color: color-mix(in srgb, var(--fw-accent) 40%, transparent); }
+.fw-prose a:hover { text-decoration-color: currentColor; }
+.fw-prose strong { font-weight: 650; }
+.fw-prose ul, .fw-prose ol { padding-left: 1.3em; }
+.fw-prose li + li { margin-top: .35em; }
+.fw-prose li::marker { color: var(--fw-muted); }
+
+.fw-prose blockquote {
+  margin-left: 0; margin-right: 0; padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--fw-accent); color: var(--fw-muted); font-size: 1.05em;
+}
+.fw-prose img { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--fw-border); }
+.fw-prose hr { border: 0; border-top: 1px solid var(--fw-border); margin: 2.5em 0; }
+
+.fw-prose :not(pre) > code {
+  font-size: .88em; padding: .15em .4em; border-radius: 6px;
+  background: var(--fw-code-bg); border: 1px solid var(--fw-border);
+}
+
+/* Tables scroll inside their own box on narrow screens. */
+.fw-prose table {
+  display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border-collapse: collapse; font-size: 14px; white-space: nowrap;
+  border: 1px solid var(--fw-border); border-radius: 12px;
+}
+.fw-prose th, .fw-prose td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--fw-border); }
+.fw-prose th { font-weight: 600; background: var(--fw-code-bg); }
+.fw-prose tr:last-child td { border-bottom: 0; }
+
+@media (min-width: 640px) { .fw-prose { font-size: 17px; line-height: 1.65; } }

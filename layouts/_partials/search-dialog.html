@@ -1,0 +1,17 @@
+{{- $fs := resources.Get "js/vendor/flexsearch.bundle.min.js" | fingerprint -}}
+<dialog class="fw-search" data-fw-search aria-label="{{ T "search" }}"
+        data-index="{{ "search.json" | relLangURL }}" data-flexsearch="{{ $fs.RelPermalink }}"
+        data-no-results="{{ T "searchNoResults" }}" data-loading="{{ T "searchLoading" }}">
+  <div class="fw-search__panel">
+    <div class="fw-search__field">
+      {{ partial "icon.html" "search" }}
+      <input class="fw-search__input" type="search" placeholder="{{ T "searchPlaceholder" }}"
+             aria-label="{{ T "searchPlaceholder" }}" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="fw-search-results" aria-autocomplete="list" />
+      <button class="fw-search__close" type="button" data-fw-search-close>{{ T "cancel" }}</button>
+    </div>
+    <ul class="fw-search__results" id="fw-search-results" role="listbox" aria-label="{{ T "search" }}"></ul>
+    <div class="fw-search__status" aria-live="polite"></div>
+    <p class="fw-search__hints">{{ T "searchHints" }}</p>
+  </div>
+</dialog>

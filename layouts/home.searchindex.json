@@ -1,0 +1,12 @@
+{{- $items := slice -}}
+{{- range (where site.RegularPages "Section" "in" (slice "blog" "digest")).ByDate.Reverse -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "description" (.Description | default "")
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "tags" (.Params.tags | default slice)
+    "content" (.Content | replaceRE `(?s)<div class="fw-code__bar">.*?</div>|<a class="fw-anchor"[^>]*>#</a>` "" | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 3000 "" | htmlUnescape)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

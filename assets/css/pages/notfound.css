@@ -1,0 +1,8 @@
+.fw-notfound { padding-top: 48px; }
+.fw-notfound__code {
+  margin: 0; font-size: clamp(72px, 18vw, 160px); font-weight: 750; letter-spacing: -0.06em; line-height: 1;
+  background: linear-gradient(180deg, var(--fw-accent), transparent 95%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.fw-notfound__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.fw-notfound__links a { color: var(--fw-accent); font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }

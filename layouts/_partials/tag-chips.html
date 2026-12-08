@@ -1,0 +1,6 @@
+{{- /* Tag chips for one page. Context: the page. */ -}}
+{{- with .GetTerms "tags" }}
+<ul class="fw-tags">
+  {{- range . }}<li><a class="fw-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}
+</ul>
+{{- end }}

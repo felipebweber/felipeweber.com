@@ -1,51 +1,27 @@
 {{ define "main" }}
-  {{- $pages := partial "aor/digest-pages.html" . -}}
-  {{- $groups := slice -}}
-  {{- range $pages.GroupByDate "2006-01" "desc" -}}
-    {{- $bucket := . -}}
-    {{- $first := index $bucket.Pages 0 -}}
-    {{- $groups = $groups | append (dict
-        "key" $bucket.Key
-        "label" (partial "aor/month-label.html" $first.Date)
-        "count" (len $bucket.Pages)
-        "pages" ($bucket.Pages.ByDate.Reverse)
-    ) -}}
-  {{- end -}}
+  {{- $pages := partial "digest-pages.html" . -}}
+  {{- $fmt := site.Params.dateFormatShort | default "Jan 02" -}}
+  <div class="fw-container fw-archive-page fw-digest">
+    <h1 class="fw-page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="fw-page-subtitle">{{ . }}</div>{{ end }}
 
-  <div class="hx:mx-auto hx:flex hextra-max-page-width">
-    {{ partial "sidebar.html" (dict "context" .) }}
-    {{ partial "aor/toc-months.html" (dict "groups" $groups) }}
-    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8">
-      <main id="content" class="content aor-index aor-archives hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-6 hx:md:px-12">
-        {{ with .Title }}<h1 class="aor-page-title">{{ . }}</h1>{{ end }}
-        {{ with .Content }}<div class="aor-index__intro">{{ . }}</div>{{ end }}
-
-        {{- if $groups }}
-          <div class="aor-index-list" data-index-view="list">
-            {{- range $groups }}
-              <section class="aor-index-month" aria-labelledby="aor-list-{{ .key }}">
-                <div class="aor-index-month__header">
-                  <h2 id="aor-list-{{ .key }}">{{ .label }}</h2>
-                  <span>{{ i18n "postCount" (dict "Count" .count) }}</span>
-                </div>
-                <ul>
-                  {{- range .pages }}
-                    <li>
-                      <code>{{ partial "aor/short-date.html" .Date }}</code> &mdash;
-                      <a href="{{ .RelPermalink }}" title="{{ partial "utils/page-description" . }}">{{ .Title }}</a>
-                      {{- with .Description }}
-                        <span class="aor-index-list__summary">{{ . }}</span>
-                      {{- end }}
-                    </li>
-                  {{- end }}
-                </ul>
-              </section>
-            {{- end }}
+    {{- range $pages.GroupByDate "2006" }}
+    <section class="fw-year" aria-labelledby="y-{{ .Key }}">
+      <h2 class="fw-year__title" id="y-{{ .Key }}">{{ .Key }}</h2>
+      <ol class="fw-archive">
+        {{- range .Pages }}
+        <li class="fw-archive__row fw-archive__row--digest">
+          <time class="fw-archive__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $fmt .Date }}</time>
+          <div>
+            <a class="fw-archive__link" href="{{ .RelPermalink }}" lang="pt-BR">{{ .Title }}</a>
+            {{- with .Description }}<p class="fw-archive__summary" lang="pt-BR">{{ . }}</p>{{ end }}
           </div>
-        {{- else }}
-          <p class="aor-empty">{{ T "noPosts" }}</p>
+        </li>
         {{- end }}
-      </main>
-    </article>
+      </ol>
+    </section>
+    {{- else }}
+    <p class="fw-empty-text">{{ T "noPosts" }}</p>
+    {{- end }}
   </div>
 {{ end }}

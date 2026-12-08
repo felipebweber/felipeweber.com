@@ -1,0 +1,6 @@
+{{- /* Main menu links. Context: the page. */ -}}
+{{- $page := . -}}
+{{- range site.Menus.main }}
+  {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (and .Page (hasPrefix $page.RelPermalink .Page.RelPermalink)) }}
+  <a class="fw-nav__link" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+{{- end }}

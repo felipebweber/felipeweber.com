@@ -11,30 +11,7 @@ main:
     name: "Archives"
     pageRef: /archives
     weight: 3
-  - identifier: github
-    name: "GitHub"
-    url: "https://github.com/felipebweber"
+  - identifier: tags
+    name: "Topics"
+    pageRef: /tags
     weight: 4
-    params:
-      icon: github
-  - identifier: search
-    name: "Search"
-    weight: 5
-    params:
-      type: search
-  - identifier: rss
-    name: "RSS"
-    url: "/en/index.xml"
-    weight: 6
-    params:
-      icon: rss
-  - identifier: lang
-    name: "Language"
-    weight: 7
-    params:
-      type: language-switch
-  - identifier: theme
-    name: "Theme"
-    weight: 8
-    params:
-      type: theme-toggle

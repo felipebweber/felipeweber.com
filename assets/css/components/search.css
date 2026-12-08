@@ -1,0 +1,44 @@
+.fw-search {
+  width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0;
+  border: 0; background: var(--fw-bg); color: var(--fw-fg);
+}
+.fw-search::backdrop { background: rgb(0 0 0 / 40%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.fw-search__panel { display: flex; flex-direction: column; height: 100%; }
+.fw-search__field {
+  display: flex; align-items: center; gap: 10px; padding: 0 var(--fw-gutter);
+  min-height: 60px; border-bottom: 1px solid var(--fw-border); color: var(--fw-muted);
+}
+.fw-search__input {
+  flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: transparent;
+  color: var(--fw-fg); font: inherit; font-size: 17px;
+}
+.fw-search__input::-webkit-search-cancel-button { display: none; }
+.fw-search__close { border: 0; background: none; color: var(--fw-accent); font: inherit; font-size: 15px; min-height: 44px; padding: 0 4px; cursor: pointer; }
+.fw-search__results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; flex: 1; }
+.fw-search__hit {
+  display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; text-decoration: none;
+}
+[aria-selected="true"] > .fw-search__hit { background: var(--fw-accent-soft); }
+.fw-search__hit:hover { background: var(--fw-accent-soft); }
+.fw-search__title { font-weight: 600; letter-spacing: -0.01em; }
+.fw-search__snippet { color: var(--fw-muted); font-size: 14px; line-height: 1.45; }
+.fw-search__snippet mark { background: none; color: var(--fw-accent); font-weight: 600; }
+.fw-search__date { color: var(--fw-muted); font-size: 12px; }
+.fw-search__status { padding: 0 22px; color: var(--fw-muted); font-size: 14px; }
+.fw-search__status:empty { display: none; }
+.fw-search__hints { display: none; margin: 0; padding: 10px 18px; border-top: 1px solid var(--fw-border); color: var(--fw-muted); font-size: 12px; }
+
+@media (min-width: 1024px) {
+  .fw-search {
+    width: min(640px, calc(100% - 48px)); height: fit-content; max-height: min(560px, 80vh);
+    margin: 12vh auto auto; border-radius: 16px; border: 1px solid var(--fw-border);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 35%);
+  }
+  .fw-search[open] { animation: fw-pop .16s ease-out; }
+  .fw-search__panel { height: auto; max-height: inherit; }
+  .fw-search__close { display: none; }
+  .fw-search__results:empty { display: none; }
+  .fw-search__status { padding: 14px 22px; }
+  .fw-search__hints { display: block; }
+}
+@keyframes fw-pop { from { transform: scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }

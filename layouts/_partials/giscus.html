@@ -1,0 +1,9 @@
+{{- /* Giscus comments. Theme follows the site; theme.js events keep it in sync. */ -}}
+{{- $g := site.Params.comments.giscus -}}
+<div class="fw-giscus" data-fw-giscus
+     data-repo="{{ $g.repo }}" data-repo-id="{{ $g.repoId }}"
+     data-category="{{ $g.category }}" data-category-id="{{ $g.categoryId }}"
+     data-mapping="{{ $g.mapping | default "pathname" }}" data-strict="{{ $g.strict | default 0 }}"
+     data-reactions-enabled="{{ $g.reactionsEnabled | default 1 }}" data-emit-metadata="{{ $g.emitMetadata | default 0 }}"
+     data-input-position="{{ $g.inputPosition | default "top" }}"
+     data-lang="{{ cond (eq site.Language.Lang "pt") "pt" "en" }}"></div>

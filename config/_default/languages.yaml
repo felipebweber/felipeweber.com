@@ -2,7 +2,6 @@ pt:
   label: "PT"
   locale: pt-BR
   weight: 1
-  contentDir: content/pt
   title: "felipeweber.com"
   params:
     # Default share image (og:image / twitter:image) for pages without their own.
@@ -16,7 +15,6 @@ en:
   label: "EN"
   locale: en-US
   weight: 2
-  contentDir: content/en
   title: "felipeweber.com"
   params:
     # Default share image (og:image / twitter:image) for pages without their own.

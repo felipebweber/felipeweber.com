@@ -1,0 +1,80 @@
+/* Design tokens. Light on :root, dark on [data-theme="dark"]; visitors
+   without JS fall back to the system setting via the media query. */
+:root {
+  color-scheme: light;
+  --fw-bg: #fbfbfd;
+  --fw-fg: #1d1d1f;
+  --fw-muted: #5f5f64;
+  --fw-card-from: #ffffff;
+  --fw-card-to: #ffffff;
+  --fw-border: rgb(0 0 0 / 9%);
+  --fw-border-strong: rgb(0 0 0 / 18%);
+  --fw-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px rgb(0 0 0 / 5%);
+  --fw-accent: #93560c;
+  --fw-accent-soft: rgb(147 86 12 / 12%);
+  --fw-feat-bg: radial-gradient(120% 140% at 0% 0%, #fde9cc 0%, #ffffff 65%);
+  --fw-feat-border: rgb(147 86 12 / 24%);
+  --fw-code-bg: #f5f5f7;
+  --fw-header-bg: rgb(251 251 253 / 80%);
+  --fw-hero-from: #1d1d1f;
+  --fw-hero-to: #6e6e73;
+  --fw-focus: #0a66d6;
+
+  --fw-radius-card: 16px;
+  --fw-radius: 10px;
+  --fw-measure: 68ch;
+  --fw-container: 1120px;
+  --fw-gutter: 18px;
+  --fw-header-h: 56px;
+
+  --fw-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --fw-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@media (min-width: 640px) {
+  :root { --fw-gutter: 28px; }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fw-bg: #0c0c0e;
+  --fw-fg: #f2f2f4;
+  --fw-muted: #a1a1a8;
+  --fw-card-from: rgb(255 255 255 / 7%);
+  --fw-card-to: rgb(255 255 255 / 2%);
+  --fw-border: rgb(255 255 255 / 9%);
+  --fw-border-strong: rgb(255 255 255 / 20%);
+  --fw-shadow: none;
+  --fw-accent: #f0b469;
+  --fw-accent-soft: rgb(240 180 105 / 14%);
+  --fw-feat-bg: radial-gradient(120% 140% at 0% 0%, #3a2a12 0%, #17130e 60%);
+  --fw-feat-border: rgb(226 160 90 / 30%);
+  --fw-code-bg: #16161a;
+  --fw-header-bg: rgb(12 12 14 / 75%);
+  --fw-hero-from: #ffffff;
+  --fw-hero-to: #9a9aa3;
+  --fw-focus: #6cb4ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --fw-bg: #0c0c0e;
+    --fw-fg: #f2f2f4;
+    --fw-muted: #a1a1a8;
+    --fw-card-from: rgb(255 255 255 / 7%);
+    --fw-card-to: rgb(255 255 255 / 2%);
+    --fw-border: rgb(255 255 255 / 9%);
+    --fw-border-strong: rgb(255 255 255 / 20%);
+    --fw-shadow: none;
+    --fw-accent: #f0b469;
+    --fw-accent-soft: rgb(240 180 105 / 14%);
+    --fw-feat-bg: radial-gradient(120% 140% at 0% 0%, #3a2a12 0%, #17130e 60%);
+    --fw-feat-border: rgb(226 160 90 / 30%);
+    --fw-code-bg: #16161a;
+    --fw-header-bg: rgb(12 12 14 / 75%);
+    --fw-hero-from: #ffffff;
+    --fw-hero-to: #9a9aa3;
+    --fw-focus: #6cb4ff;
+  }
+}

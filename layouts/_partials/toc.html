@@ -1,0 +1,12 @@
+{{- /* TOC: sticky rail ≥1024px, collapsible block below. Needs ≥2 headings. */ -}}
+{{- if ge (partial "toc-count.html" .) 2 }}
+  {{- $toc := .TableOfContents }}
+  <details class="fw-toc-inline">
+    <summary>{{ T "onThisPage" }}</summary>
+    {{ $toc }}
+  </details>
+  <aside class="fw-toc" aria-label="{{ T "onThisPage" }}" data-fw-toc>
+    <p class="fw-toc__title">{{ T "onThisPage" }}</p>
+    {{ $toc }}
+  </aside>
+{{- end }}

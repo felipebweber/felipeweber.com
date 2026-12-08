@@ -1,15 +1,28 @@
 {{- $rss := "" -}}
-{{- with .OutputFormats.Get "rss" }}{{ $rss = .RelPermalink }}{{ end -}}
-<footer class="hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent aor-footer-wrap">
-  <div class="hextra-max-footer-width hx:mx-auto hx:flex hx:justify-center hx:py-6 hx:px-6 hx:md:px-12 hx:text-gray-600 hx:dark:text-gray-400 hx:w-full">
-    <div class="aor-footer hx:w-full">
-      <span>© {{ now.Format "2006" }} {{ site.Params.author.name | default site.Title }}</span>
-      <span class="aor-footer__links">
-        {{- with site.Params.social.github }}<a href="{{ . }}" target="_blank" rel="noreferrer">GitHub</a>{{ end -}}
-        {{- with site.Params.social.linkedin }}<a href="{{ . }}" target="_blank" rel="noreferrer">LinkedIn</a>{{ end -}}
-        {{- with site.Params.social.x }}<a href="{{ . }}" target="_blank" rel="noreferrer">X</a>{{ end -}}
-        {{- with $rss }}<a href="{{ . }}">RSS</a>{{ end -}}
-      </span>
+{{- with site.Home.OutputFormats.Get "rss" }}{{ $rss = .RelPermalink }}{{ end -}}
+<footer class="fw-footer">
+  <div class="fw-footer__inner fw-container">
+    <div class="fw-footer__col">
+      <a class="fw-header__brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.author.name }}</a>
+      <p class="fw-footer__tagline">{{ site.Params.description }}</p>
     </div>
+    <nav class="fw-footer__col" aria-label="{{ T "elsewhere" }}">
+      <p class="fw-footer__heading">{{ T "elsewhere" }}</p>
+      <ul class="fw-footer__list">
+        {{- with site.Params.social.github }}<li><a href="{{ . }}" rel="me noreferrer" target="_blank">GitHub</a></li>{{ end }}
+        {{- with site.Params.social.linkedin }}<li><a href="{{ . }}" rel="me noreferrer" target="_blank">LinkedIn</a></li>{{ end }}
+        {{- with site.Params.social.x }}<li><a href="{{ . }}" rel="me noreferrer" target="_blank">X</a></li>{{ end }}
+        {{- with $rss }}<li><a href="{{ . }}">RSS</a></li>{{ end }}
+      </ul>
+    </nav>
+    {{- with site.Params.projects }}
+    <nav class="fw-footer__col" aria-label="{{ T "projects" }}">
+      <p class="fw-footer__heading">{{ T "projects" }}</p>
+      <ul class="fw-footer__list">
+        {{- range . }}<li><a href="{{ .url }}" rel="noreferrer" target="_blank">{{ .name }}</a></li>{{ end }}
+      </ul>
+    </nav>
+    {{- end }}
   </div>
+  <div class="fw-footer__legal fw-container">© {{ now.Format "2006" }} {{ site.Params.author.name }}</div>
 </footer>

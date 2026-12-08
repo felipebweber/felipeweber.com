@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <article class="fw-article fw-article--plain fw-container">
+    <header class="fw-article__header">
+      <h1 class="fw-article__title">{{ .Title }}</h1>
+      {{- with .Description }}<p class="fw-article__lede">{{ . }}</p>{{ end }}
+    </header>
+    <div class="fw-article__body fw-prose">
+      {{ .Content }}
+    </div>
+  </article>
+{{ end }}

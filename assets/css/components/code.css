@@ -1,0 +1,32 @@
+/* Code blocks framed like an Xcode window. */
+.fw-code {
+  margin: 1.4em 0 0; max-width: 100%;
+  border-radius: 12px; border: 1px solid var(--fw-border);
+  background: var(--fw-code-bg); overflow: hidden;
+}
+.fw-code__bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 2px 0 12px; min-height: 44px;
+  border-bottom: 1px solid var(--fw-border);
+  font-family: var(--fw-font-sans); font-size: 12px; color: var(--fw-muted);
+}
+.fw-code__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--fw-border-strong); flex: none; }
+.fw-code__label { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fw-code__copy {
+  margin-left: auto; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--fw-muted); font: inherit; cursor: pointer;
+}
+.fw-code__copy:hover { color: var(--fw-fg); background: var(--fw-accent-soft); }
+.fw-code__copy.is-copied { color: var(--fw-accent); }
+
+.fw-code pre {
+  margin: 0; padding: 14px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: transparent !important; color: var(--fw-fg);
+  font-size: 12.5px; line-height: 1.65; tab-size: 2;
+}
+.fw-code code { font-family: var(--fw-font-mono); }
+
+@media (min-width: 640px) { .fw-code pre { font-size: 14px; padding: 16px 20px; } }
+
+/* Code blocks may be wider than the text column on large screens. */
+.fw-prose > .fw-code { margin-top: 1.4em; }

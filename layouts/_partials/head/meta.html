@@ -1,0 +1,46 @@
+{{- $title := cond .IsHome site.Title (printf "%s – %s" (cond (eq .Kind "404") (T "notFoundTitle") .Title) site.Title) -}}
+{{- $desc := or .Description site.Params.description -}}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{{ $title }}</title>
+{{- with $desc }}
+<meta name="description" content="{{ . }}" />
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}" />
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+
+{{- /* Favicons */}}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32" />
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
+<link rel="icon" href="{{ "favicon-dark.svg" | relURL }}" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" />
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}" />
+
+{{- /* Feed for the current language, plus one alternate per language. */}}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}" />
+{{- end }}
+{{- range site.Home.AllTranslations }}
+  {{- $lang := .Language.Lang }}
+  {{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" hreflang="{{ $lang }}" href="{{ .Permalink }}" />
+  {{- end }}
+{{- end }}
+
+{{- /* hreflang pairs so search engines connect the PT and EN versions. */}}
+{{- if .IsTranslated }}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />
+  {{- end }}
+{{- end }}
+
+{{- /* Cloudflare Web Analytics — cookieless, no cross-site tracking. */}}
+{{- if hugo.IsProduction }}
+  {{- with site.Params.analytics.cloudflareToken }}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+  {{- end }}
+{{- end }}

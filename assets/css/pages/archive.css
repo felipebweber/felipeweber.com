@@ -1,0 +1,22 @@
+.fw-year { margin-top: 40px; }
+.fw-year__title { font-size: 15px; font-weight: 650; letter-spacing: .02em; color: var(--fw-accent); margin: 0 0 6px; }
+.fw-archive { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fw-border); }
+.fw-archive__row {
+  display: grid; grid-template-columns: 1fr; gap: 2px 16px; padding: 12px 0;
+  border-bottom: 1px solid var(--fw-border); align-items: baseline;
+}
+.fw-archive__date { color: var(--fw-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.fw-archive__link { font-weight: 550; text-decoration: none; letter-spacing: -0.01em; }
+.fw-archive__link:hover { color: var(--fw-accent); }
+.fw-archive__tag { display: none; color: var(--fw-muted); font-size: 13px; }
+.fw-empty-text { color: var(--fw-muted); }
+
+@media (min-width: 640px) {
+  .fw-archive__row { grid-template-columns: 72px 1fr auto; padding: 10px 0; }
+  .fw-archive__tag { display: inline; }
+}
+
+.fw-archive__summary { margin: 4px 0 0; color: var(--fw-muted); font-size: 14px; line-height: 1.5; }
+@media (min-width: 640px) {
+  .fw-archive__row--digest { grid-template-columns: 72px 1fr; padding: 14px 0; }
+}

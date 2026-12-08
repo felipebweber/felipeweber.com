@@ -1,0 +1,9 @@
+{{- /*
+  Published Digest iOS + AI editions, newest first. The series is written in
+  Portuguese only, so every language lists the pt site's editions.
+*/ -}}
+{{- $pages := where site.RegularPages "Section" "digest" -}}
+{{- if ne site.Language.Lang "pt" -}}
+  {{- range hugo.Sites }}{{ if eq .Language.Lang "pt" }}{{ $pages = where .RegularPages "Section" "digest" }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $pages.ByDate.Reverse -}}

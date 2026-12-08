@@ -1,0 +1,5 @@
+{{- /*
+  Runs before first paint so the page never flashes the wrong theme.
+  Preference lives in localStorage["fw-theme"]: system | light | dark.
+*/ -}}
+<script>(function(){var d=document.documentElement,p="system";try{p=localStorage.getItem("fw-theme")||"system"}catch(e){}var t=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;d.dataset.theme=t;d.dataset.themePref=p;})();</script>
