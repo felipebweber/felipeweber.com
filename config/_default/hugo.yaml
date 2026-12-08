@@ -21,8 +21,15 @@ taxonomies:
 pagination:
   pagerSize: 500
 
+outputFormats:
+  searchindex:
+    mediaType: application/json
+    baseName: search
+    isPlainText: true
+    notAlternative: true
+
 outputs:
-  home: [HTML, RSS]
+  home: [HTML, RSS, searchindex]
   section: [HTML]
   taxonomy: [HTML]
   term: [HTML]

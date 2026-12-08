@@ -49,3 +49,9 @@ readingTime:
 linkToSection: "Link para esta seção"
 copyCode: "Copiar"
 copied: "Copiado"
+
+# Search
+searchNoResults: "Nada encontrado."
+searchLoading: "Carregando…"
+searchHints: "↑↓ navegar · ↵ abrir · esc fechar"
+cancel: "Cancelar"

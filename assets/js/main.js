@@ -4,6 +4,7 @@ import { initMenu } from "./menu.js";
 import { initToc } from "./toc.js";
 import { initGiscus } from "./giscus.js";
 import { initCodeCopy } from "./code-copy.js";
+import { initSearch } from "./search.js";
 
 initTheme();
 initThemeToggle();
@@ -12,3 +13,4 @@ initMenu();
 initToc();
 initGiscus();
 initCodeCopy();
+initSearch();

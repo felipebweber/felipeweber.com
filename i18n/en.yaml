@@ -49,3 +49,9 @@ readingTime:
 linkToSection: "Link to this section"
 copyCode: "Copy"
 copied: "Copied"
+
+# Search
+searchNoResults: "Nothing found."
+searchLoading: "Loading…"
+searchHints: "↑↓ navigate · ↵ open · esc close"
+cancel: "Cancel"
