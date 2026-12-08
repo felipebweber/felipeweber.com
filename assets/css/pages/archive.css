@@ -15,3 +15,8 @@
   .fw-archive__row { grid-template-columns: 72px 1fr auto; padding: 10px 0; }
   .fw-archive__tag { display: inline; }
 }
+
+.fw-archive__summary { margin: 4px 0 0; color: var(--fw-muted); font-size: 14px; line-height: 1.5; }
+@media (min-width: 640px) {
+  .fw-archive__row--digest { grid-template-columns: 72px 1fr; padding: 14px 0; }
+}

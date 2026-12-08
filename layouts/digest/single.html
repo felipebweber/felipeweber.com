@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{- with .Params.week }}{{ else }}
+    {{- errorf "digest post %q is missing required front matter field \"week\" (example: \"18 a 25/09/2026\")" .File.Path -}}
+  {{- end }}
+  {{- partial "article.html" (dict "page" . "week" .Params.week) }}
+{{ end }}

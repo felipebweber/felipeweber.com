@@ -1,5 +1,5 @@
 {{- $items := slice -}}
-{{- range (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- range (where site.RegularPages "Section" "in" (slice "blog" "digest")).ByDate.Reverse -}}
   {{- $items = $items | append (dict
     "title" .Title
     "description" (.Description | default "")

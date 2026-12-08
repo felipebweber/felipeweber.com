@@ -47,3 +47,6 @@ searchNoResults: "Nada encontrado."
 searchLoading: "Carregando…"
 searchHints: "↑↓ navegar · ↵ abrir · esc fechar"
 cancel: "Cancelar"
+
+# Digest iOS + AI
+digestWeekOf: "Semana de {{ .Week }}"

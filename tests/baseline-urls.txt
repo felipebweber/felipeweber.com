@@ -4,9 +4,19 @@ android-chrome-192x192.png
 android-chrome-512x512.png
 apple-touch-icon.png
 archives/index.html
+digest/digest-2026-11-06-semana-30-10-a-06-11-2026/index.html
+digest/index.html
+digest/semana-02-a-09-10-2026/index.html
+digest/semana-06-a-13-11-2026/index.html
+digest/semana-09-a-16-10-2026/index.html
+digest/semana-16-a-23-10-2026/index.html
+digest/semana-18-a-25-09-2026/index.html
+digest/semana-23-a-30-10-2026/index.html
+digest/semana-26-09-a-02-10-2026/index.html
 en/404.html
 en/about/index.html
 en/archives/index.html
+en/digest/index.html
 en/index.html
 en/index.xml
 en/sitemap.xml
@@ -25,4 +35,7 @@ pt/sitemap.xml
 robots.txt
 site.webmanifest
 sitemap.xml
+tags/digest/index.html
+tags/ia/index.html
 tags/index.html
+tags/ios/index.html
