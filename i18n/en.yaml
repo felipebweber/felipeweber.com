@@ -1,27 +1,19 @@
 skipToContent: "Skip to content"
-siteSubtitle: "Notes on software engineering, applied AI, and tooling."
 olderPostsLink: "Browse the full archive →"
 joinDiscussion: "💬 Join the Discussion"
 nextPost: "Next post"
-previousPost: "Previous post"
 comments: "Comments"
-home: "Home"
-archivesTitle: "Archives"
 tagsTitle: "Topics"
 noPosts: "No posts published yet."
 postCount:
   one: "{{ .Count }} post"
   other: "{{ .Count }} posts"
 onThisPage: "On this page"
-backToTop: "Back to top"
 searchPlaceholder: "Search..."
 changeLanguage: "Change language"
 notFoundTitle: "Page not found"
 notFoundText: "The address may have moved, or it never existed."
 notFoundHome: "← Back to home"
-
-about: "About"
-archives: "Archives"
 
 # Header, menu and footer
 menu: "Menu"

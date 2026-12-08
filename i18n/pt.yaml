@@ -1,27 +1,19 @@
 skipToContent: "Pular para o conteúdo"
-siteSubtitle: "Notas sobre engenharia de software, IA aplicada e ferramentas."
 olderPostsLink: "Veja o arquivo completo →"
 joinDiscussion: "💬 Participe da Discussão"
 nextPost: "Próximo post"
-previousPost: "Post anterior"
 comments: "Comentários"
-home: "Início"
-archivesTitle: "Arquivo"
 tagsTitle: "Tópicos"
 noPosts: "Nenhum post publicado ainda."
 postCount:
   one: "{{ .Count }} post"
   other: "{{ .Count }} posts"
 onThisPage: "Nesta página"
-backToTop: "Voltar ao topo"
 searchPlaceholder: "Buscar..."
 changeLanguage: "Mudar idioma"
 notFoundTitle: "Página não encontrada"
 notFoundText: "O endereço pode ter mudado ou nunca ter existido."
 notFoundHome: "← Voltar ao início"
-
-about: "Sobre"
-archives: "Arquivo"
 
 # Header, menu and footer
 menu: "Menu"
