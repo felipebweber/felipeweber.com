@@ -44,3 +44,6 @@ emptyText: "Enquanto isso, conheça quem escreve ou assine o RSS."
 readingTime:
   one: "{{ .Count }} min"
   other: "{{ .Count }} min"
+
+# Article
+linkToSection: "Link para esta seção"

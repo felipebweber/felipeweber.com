@@ -44,3 +44,6 @@ emptyText: "Meanwhile, meet the author or subscribe via RSS."
 readingTime:
   one: "{{ .Count }} min"
   other: "{{ .Count }} min"
+
+# Article
+linkToSection: "Link to this section"
