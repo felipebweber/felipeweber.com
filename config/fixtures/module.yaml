@@ -1,0 +1,36 @@
+# Test-only environment (`hugo --environment fixtures`): the real content plus
+# sample posts from tests/fixtures/. Lists are replaced, not merged, so the
+# whole mount list is repeated here.
+mounts:
+  - source: content/pt
+    target: content
+    sites:
+      matrix:
+        languages: [pt]
+  - source: content/en
+    target: content
+    sites:
+      matrix:
+        languages: [en]
+  - source: tests/fixtures/content/pt
+    target: content
+    sites:
+      matrix:
+        languages: [pt]
+  - source: tests/fixtures/content/en
+    target: content
+    sites:
+      matrix:
+        languages: [en]
+  - source: static
+    target: static
+  - source: tests/fixtures/static
+    target: static
+  - source: layouts
+    target: layouts
+  - source: assets
+    target: assets
+  - source: i18n
+    target: i18n
+  - source: archetypes
+    target: archetypes

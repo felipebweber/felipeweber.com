@@ -2,4 +2,28 @@ imports:
   - path: github.com/imfing/hextra
 hugoVersion:
   extended: true
-  min: "0.146.0"
+  min: "0.153.0"
+
+# Content lives in one tree per language. Declaring any mount replaces the
+# default for that component, so every component is listed explicitly.
+mounts:
+  - source: content/pt
+    target: content
+    sites:
+      matrix:
+        languages: [pt]
+  - source: content/en
+    target: content
+    sites:
+      matrix:
+        languages: [en]
+  - source: static
+    target: static
+  - source: layouts
+    target: layouts
+  - source: assets
+    target: assets
+  - source: i18n
+    target: i18n
+  - source: archetypes
+    target: archetypes
